@@ -7,7 +7,7 @@ CC = gcc
 CFLAGS = -Wall -Wextra -std=c99
 
 # Archivos .c del juego (se agregan aqui a medida que se crean)
-FUENTES = main.c Grafo.c
+FUENTES = main.c Grafo.c Conectividad.c
 
 # Todos los .h: si cambia alguno, se vuelve a compilar
 HEADERS = $(wildcard *.h)
