@@ -2,10 +2,11 @@
 #include <stdlib.h>
 #include <time.h>
 #include "Grafo.h"
+#include "Conectividad.h"
 #include "Colores.h"
 
 int main(void) {
-    // Prueba provisional de Grafo: se reemplaza cuando exista el menu de inicio
+    // Prueba provisional de Grafo y Conectividad: se reemplaza cuando exista el menu de inicio
     struct Grafo *mundo;
     int densidades[5] = {DENSIDAD_MUY_DENSA, DENSIDAD_DENSA, DENSIDAD_NORMAL, DENSIDAD_ESCASA, DENSIDAD_MUY_ESCASA};
     char *nombresDensidad[5] = {"Muy densa", "Densa", "Normal", "Escasa", "Muy escasa"};
@@ -24,14 +25,11 @@ int main(void) {
             return 1;
         }
         generarPortales(mundo, densidades[i]);
-        printf(COLOR_CYAN "%-12s" COLOR_RESET, nombresDensidad[i]);
-        printf(" %d lugares, " COLOR_AMARILLO "%d portales" COLOR_RESET " (de %s a %s)\n",
-               mundo->cantidad, contarPortales(mundo),
-               mundo->nombres[0], mundo->nombres[mundo->cantidad - 1]);
+        printf(COLOR_CYAN "%s" COLOR_RESET ": %d portales al azar\n", nombresDensidad[i], contarPortales(mundo));
+        asegurarConexion(mundo);
+        printf("  Portales finales: " COLOR_AMARILLO "%d" COLOR_RESET "\n", contarPortales(mundo));
         liberarGrafo(mundo);
     }
-
-    printf(COLOR_VERDE "Mundos generados con exito\n" COLOR_RESET);
 
     return 0;
 }
