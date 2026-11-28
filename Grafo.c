@@ -41,6 +41,10 @@ int cargarNombres(struct Grafo *g, char archivo[]) {
     return leidos == g->cantidad;
 }
 
+void agregarPortal(struct Grafo *g, int origen, int destino) {
+    g->portales[origen][destino] = PESO_MINIMO + rand() % (PESO_MAXIMO - PESO_MINIMO + 1);
+}
+
 void generarPortales(struct Grafo *g, int densidad) {
     int probabilidad; // por mil: 300 = 30%, 7 = 0.7%
 
@@ -59,7 +63,7 @@ void generarPortales(struct Grafo *g, int densidad) {
     for (int origen = 0; origen < g->cantidad; origen++) {
         for (int destino = 0; destino < g->cantidad; destino++) {
             if (origen != destino && (rand() % 1000) < probabilidad) {
-                g->portales[origen][destino] = PESO_MINIMO + rand() % (PESO_MAXIMO - PESO_MINIMO + 1);
+                agregarPortal(g, origen, destino);
             }
         }
     }

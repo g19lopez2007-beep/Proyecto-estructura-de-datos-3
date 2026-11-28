@@ -52,6 +52,13 @@ Salidas: ninguna (modifica la matriz del grafo)
 */
 void generarPortales(struct Grafo *g, int densidad);
 
+/*
+Funcionamiento: crea un portal con peso al azar entre PESO_MINIMO y PESO_MAXIMO.
+Entradas: g (grafo), origen y destino (numeros de lugar)
+Salidas: ninguna (modifica la matriz del grafo)
+*/
+void agregarPortal(struct Grafo *g, int origen, int destino);
+
 // CONSULTAR
 
 /*
