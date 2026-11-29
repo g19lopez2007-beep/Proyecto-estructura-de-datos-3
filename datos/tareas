@@ -1,0 +1,30 @@
+1;Hechizo de barrera;P;10;10
+1;Rayo arcano;P;20;20
+1;Curacion;F;30;0
+2;Defender el pueblo;P;10;10
+2;Derribar la maquinaria;P;20;20
+2;Descanso en la hoguera;F;30;0
+3;Rastrear saqueadores;P;10;10
+3;Trampas ecologicas;P;20;20
+3;Cena de caza;F;30;0
+4;Purificar el rio;P;10;10
+4;Bendecir la tierra;P;20;20
+4;Plegaria sanadora;M;30;0
+5;Sabotear la tala ilegal;P;10;10
+5;Robar planos del proyecto;P;20;20
+5;Dormir en las sombras;M;30;0
+6;Cancion de protesta;P;10;10
+6;Teatro callejero;P;20;20
+6;Cantar junto al fuego;M;30;0
+7;Pocion limpiadora;P;10;10
+7;Abono magico;P;20;20
+7;Elixir de vigor;F;30;0
+8;Reforestar el bosque;P;10;10
+8;Convocar animales aliados;P;20;20
+8;Meditar con los arboles;M;30;0
+9;Forjar herramientas;P;10;10
+9;Construir un molino de viento;P;20;20
+9;Banquete de la forja;F;30;0
+10;Mediacion pacifica;P;10;10
+10;Defensa sin armas;P;20;20
+10;Meditacion;M;30;0
