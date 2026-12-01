@@ -149,6 +149,24 @@ int nombreAlAzar(char archivo[], char nombre[]) {
     return 1;
 }
 
+static int curaFisica(struct Profesion *profesion) {
+    /*
+    Funcionamiento: revisa si una profesion tiene alguna tarea que recupera salud fisica.
+    Entradas: profesion (plantilla de la profesion)
+    Salidas: 1 si tiene una tarea de tipo 'F', 0 si no
+    */
+    struct Tarea *tarea = profesion->tareas;
+
+    while (tarea != NULL) {
+        if (tarea->tipo == 'F') {
+            return 1;
+        }
+        tarea = tarea->siguiente;
+    }
+
+    return 0;
+}
+
 struct Banda *crearBanda(struct Profesion profesiones[], char archivoNombres[]) {
     struct Banda *banda;
     struct Persona *persona;
@@ -170,9 +188,10 @@ struct Banda *crearBanda(struct Profesion profesiones[], char archivoNombres[]) 
             return NULL;
         }
         // Cada persona tiene una profesion distinta
+        // Cada persona tiene una profesion distinta, y la primera siempre puede recuperar salud fisica
         do {
             profesion = rand() % CANTIDAD_PROFESIONES;
-        } while (usada[profesion]);
+        } while (usada[profesion] || (i == 0 && !curaFisica(&profesiones[profesion])));
         usada[profesion] = 1;
 
         persona->profesion = profesion;
