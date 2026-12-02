@@ -26,6 +26,9 @@ static void mostrarCercanos(struct Grafo *g, struct Lugar lugares[], struct Misi
         if (lugares[cercanos[i]].ataque > 0) {
             printf(COLOR_ROJO " [enemigo]" COLOR_RESET);
         }
+        if (lugares[cercanos[i]].proyecto[0] != '\0') {
+            printf(COLOR_AMARILLO " [proyecto]" COLOR_RESET);
+        }
         if (mision->activa && mision->lugar == cercanos[i]) {
             printf(COLOR_MAGENTA " [mision]" COLOR_RESET);
         }
@@ -49,6 +52,27 @@ static void recorrerCamino(struct Grafo *g, int anterior[], int origen, int dest
     for (int i = largo; i > 0 && banda->cantidad > 0; i--) {
         printf("  %s -> %s (peso %d)\n", g->nombres[camino[i]], g->nombres[camino[i - 1]], g->portales[camino[i]][camino[i - 1]]);
         aplicarDesgaste(banda, g->portales[camino[i]][camino[i - 1]], profesiones);
+    }
+}
+
+static void ofrecerPersona(struct Banda *banda, struct Profesion profesiones[]) {
+    struct Persona *persona;
+
+    if (banda->cantidad > TAMANO_BANDA || rand() % 100 >= PROBABILIDAD_TEMPORAL) {
+        return;
+    }
+    persona = crearTemporal(banda, profesiones, ARCHIVO_PERSONAS);
+    if (persona == NULL) {
+        return;
+    }
+
+    printf(SEPARADOR "\n");
+    printf(COLOR_MAGENTA "%s, %s, quiere acompañar a la banda por %d turnos.\n" COLOR_RESET, persona->nombre, profesiones[persona->profesion].nombre, TURNOS_TEMPORAL);
+    printf("1. Aceptar\n2. Rechazar\n");
+    if (pedirOpcion(1, 2) == 1) {
+        agregarPersona(banda, persona);
+    } else {
+        liberarPersona(persona);
     }
 }
 
@@ -77,6 +101,11 @@ static void viajar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda,
     banda->turno = banda->turno + 1;
     printf(COLOR_VERDE "La banda llego a %s\n" COLOR_RESET, g->nombres[elegido]);
     recibirAtaque(&lugares[elegido], banda, profesiones);
+    if (banda->cantidad > 0) {
+        pasarTurno(banda, profesiones);
+        avanzarProyectos(lugares, g->cantidad);
+        ofrecerPersona(banda, profesiones);
+    }
 }
 
 static void hacerTarea(struct Lugar *lugar, struct Banda *banda, struct Profesion profesiones[]) {

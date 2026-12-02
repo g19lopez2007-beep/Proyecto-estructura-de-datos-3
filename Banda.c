@@ -247,6 +247,90 @@ void aplicarDesgaste(struct Banda *banda, int peso, struct Profesion profesiones
     }
 }
 
+struct Persona *crearTemporal(struct Banda *banda, struct Profesion profesiones[], char archivoNombres[]) {
+    struct Persona *persona;
+    struct Persona *miembro;
+    int profesion;
+    int repetida;
+
+    persona = calloc(1, sizeof(struct Persona));
+    if (persona == NULL || !nombreAlAzar(archivoNombres, persona->nombre)) {
+        free(persona);
+        return NULL;
+    }
+
+    do {
+        profesion = rand() % CANTIDAD_PROFESIONES;
+        repetida = 0;
+        miembro = banda->miembros;
+        while (miembro != NULL) {
+            if (miembro->profesion == profesion) {
+                repetida = 1;
+            }
+            miembro = miembro->siguiente;
+        }
+    } while (repetida);
+
+    persona->profesion = profesion;
+    persona->saludMental = profesiones[profesion].saludMental;
+    persona->saludFisica = profesiones[profesion].saludFisica;
+    persona->turnosRestantes = TURNOS_TEMPORAL;
+    persona->tareas = copiarTareas(profesiones[profesion].tareas);
+
+    return persona;
+}
+
+void liberarPersona(struct Persona *persona) {
+    liberarTareas(persona->tareas);
+    free(persona);
+}
+
+void agregarPersona(struct Banda *banda, struct Persona *persona) {
+    struct Persona *ultima = banda->miembros;
+
+    persona->siguiente = NULL;
+    if (ultima == NULL) {
+        banda->miembros = persona;
+    } else {
+        while (ultima->siguiente != NULL) {
+            ultima = ultima->siguiente;
+        }
+        ultima->siguiente = persona;
+    }
+    banda->cantidad = banda->cantidad + 1;
+}
+
+void pasarTurno(struct Banda *banda, struct Profesion profesiones[]) {
+    struct Persona *actual = banda->miembros;
+    struct Persona *anterior = NULL;
+    struct Persona *siguiente;
+    int sale;
+
+    while (actual != NULL) {
+        siguiente = actual->siguiente;
+        sale = 0;
+        if (actual->turnosRestantes > 0) {
+            actual->turnosRestantes = actual->turnosRestantes - 1;
+            sale = (actual->turnosRestantes == 0);
+        }
+
+        if (sale) {
+            printf(COLOR_AMARILLO "%s (%s) se despide y deja la banda.\n" COLOR_RESET, actual->nombre, profesiones[actual->profesion].nombre);
+            if (anterior == NULL) {
+                banda->miembros = siguiente;
+            } else {
+                anterior->siguiente = siguiente;
+            }
+            liberarTareas(actual->tareas);
+            free(actual);
+            banda->cantidad = banda->cantidad - 1;
+        } else {
+            anterior = actual;
+        }
+        actual = siguiente;
+    }
+}
+
 void recuperarBanda(struct Banda *banda, struct Profesion profesiones[], int fisica, int mental) {
     struct Persona *persona = banda->miembros;
     int maxFisica;

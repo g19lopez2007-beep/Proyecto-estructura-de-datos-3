@@ -4,6 +4,7 @@
 #include "Banda.h"
 
 #define BIENESTAR_MAXIMO 100
+#define BIENESTAR_PROYECTO 5
 
 struct Lugar {
     /*
@@ -47,5 +48,12 @@ Entradas: lugar, puntos (bienestar que se suma)
 Salidas: 1 si el lugar quedo liberado con este cambio, 0 si no
 */
 int mejorarBienestar(struct Lugar *lugar, int puntos);
+
+/*
+Funcionamiento: los proyectos daninos avanzan: cada lugar que tiene un proyecto pierde BIENESTAR_PROYECTO de bienestar (minimo 0).
+Entradas: lugares, cantidad (cuantos lugares)
+Salidas: ninguna (modifica los lugares)
+*/
+void avanzarProyectos(struct Lugar lugares[], int cantidad);
 
 #endif

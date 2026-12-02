@@ -3,6 +3,9 @@
 
 #define CANTIDAD_PROFESIONES 10
 #define TAMANO_BANDA 3
+#define TURNOS_TEMPORAL 5
+#define PROBABILIDAD_TEMPORAL 25
+#define ARCHIVO_PERSONAS "datos/personas"
 
 struct Tarea {
     /*
@@ -97,6 +100,35 @@ Entradas: banda, peso (desgaste del portal o costo de la tarea), profesiones (pa
 Salidas: ninguna (modifica la banda)
 */
 void aplicarDesgaste(struct Banda *banda, int peso, struct Profesion profesiones[]);
+
+/*
+Funcionamiento: crea una persona temporal con nombre al azar y una profesion que no tenga nadie de la banda.
+Queda con TURNOS_TEMPORAL turnos. No se agrega a la banda todavia.
+Entradas: banda, profesiones, archivoNombres (ruta)
+Salidas: puntero a la persona, o NULL si hubo un error
+*/
+struct Persona *crearTemporal(struct Banda *banda, struct Profesion profesiones[], char archivoNombres[]);
+
+/*
+Funcionamiento: libera una persona que no esta en la banda (por ejemplo, una temporal rechazada) y sus tareas.
+Entradas: persona
+Salidas: ninguna (libera memoria)
+*/
+void liberarPersona(struct Persona *persona);
+
+/*
+Funcionamiento: agrega una persona al final de la lista de miembros de la banda.
+Entradas: banda, persona
+Salidas: ninguna (modifica la banda)
+*/
+void agregarPersona(struct Banda *banda, struct Persona *persona);
+
+/*
+Funcionamiento: pasa un turno: a cada persona temporal le baja un turno restante, y la que llega a 0 se va de la banda.
+Entradas: banda, profesiones
+Salidas: ninguna (modifica la banda)
+*/
+void pasarTurno(struct Banda *banda, struct Profesion profesiones[]);
 
 /*
 Funcionamiento: recupera salud de todos los miembros, sin pasar del maximo de su profesion.

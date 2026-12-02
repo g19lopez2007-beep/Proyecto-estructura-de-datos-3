@@ -58,3 +58,14 @@ int mejorarBienestar(struct Lugar *lugar, int puntos) {
 
     return 0;
 }
+
+void avanzarProyectos(struct Lugar lugares[], int cantidad) {
+    for (int i = 0; i < cantidad; i++) {
+        if (lugares[i].proyecto[0] != '\0') {
+            lugares[i].bienestar = lugares[i].bienestar - BIENESTAR_PROYECTO;
+            if (lugares[i].bienestar < 0) {
+                lugares[i].bienestar = 0;
+            }
+        }
+    }
+}
