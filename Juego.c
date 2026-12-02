@@ -20,11 +20,11 @@ int pedirOpcion(int minimo, int maximo) {
 }
 
 static void mostrarCercanos(struct Grafo *g, struct Lugar lugares[], struct Mision *mision, int cercanos[], int cantidad, int distancia[]) {
-    printf(COLOR_CYAN "Lugares cercanos\n" COLOR_RESET);
+    printf(SEPARADOR "\n" COLOR_CYAN "Lugares cercanos\n" COLOR_RESET);
     for (int i = 0; i < cantidad; i++) {
         printf("%2d. %-20s costo %3d | bienestar %3d", i + 1, g->nombres[cercanos[i]], distancia[cercanos[i]], lugares[cercanos[i]].bienestar);
         if (lugares[cercanos[i]].ataque > 0) {
-            printf(COLOR_ROJO " [actor]" COLOR_RESET);
+            printf(COLOR_ROJO " [enemigo]" COLOR_RESET);
         }
         if (mision->activa && mision->lugar == cercanos[i]) {
             printf(COLOR_MAGENTA " [mision]" COLOR_RESET);
@@ -86,6 +86,7 @@ static void hacerTarea(struct Lugar *lugar, struct Banda *banda, struct Profesio
     int elegida;
     int efecto;
 
+    printf(SEPARADOR "\n");
     persona = banda->miembros;
     while (persona != NULL) {
         tarea = persona->tareas;
@@ -140,7 +141,7 @@ void jugar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct 
         dijkstra(g, banda->lugarActual, distancia, anterior);
         cantidad = lugaresCercanos(g, distancia, banda->lugarActual, cercanos, LUGARES_VISIBLES);
 
-        printf("\n");
+        printf("\n" SEPARADOR "\n");
         mostrarLugar(&lugares[banda->lugarActual], g->nombres[banda->lugarActual]);
         mostrarMision(mision, g, profesiones);
         printf("1. Ver lugares cercanos\n2. Viajar\n3. Hacer una tarea\n4. Cumplir la mision\n5. Ver la banda\n6. Salir\n");

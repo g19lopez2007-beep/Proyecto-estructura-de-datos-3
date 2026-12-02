@@ -27,12 +27,12 @@ int iniciarLugares(struct Lugar lugares[], int cantidad, char archivoActores[], 
 }
 
 void mostrarLugar(struct Lugar *lugar, char nombre[]) {
-    printf(COLOR_CYAN "%s" COLOR_RESET " | Bienestar %d/%d\n", nombre, lugar->bienestar, BIENESTAR_MAXIMO);
+    printf("Lugar: " COLOR_CYAN "%s" COLOR_RESET " | Bienestar del lugar: %d/%d\n", nombre, lugar->bienestar, BIENESTAR_MAXIMO);
     if (lugar->ataque > 0) {
-        printf("  Actor local: " COLOR_ROJO "%s" COLOR_RESET " (ataque %d)\n", lugar->actor, lugar->ataque);
+        printf("  Enemigo (ataca al llegar): " COLOR_ROJO "%s" COLOR_RESET " (desgaste %d)\n", lugar->actor, lugar->ataque);
     }
     if (lugar->proyecto[0] != '\0') {
-        printf("  Proyecto danino: " COLOR_AMARILLO "%s" COLOR_RESET "\n", lugar->proyecto);
+        printf("  Proyecto dañino: " COLOR_AMARILLO "%s" COLOR_RESET "\n", lugar->proyecto);
     }
     if (lugar->ataque == 0 && lugar->proyecto[0] == '\0') {
         printf("  Un lugar tranquilo\n");

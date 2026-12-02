@@ -20,14 +20,15 @@ int main(void) {
 
     srand(time(NULL));
 
+    printf(SEPARADOR "\nCuantos lugares tendra el mundo?\n1. 100\n2. 150\n3. 200\n");
+    cantidad = 50 + 50 * pedirOpcion(1, 3);
+    printf("\n" SEPARADOR "\nQue tan densos son los portales?\n1. Muy densa\n2. Densa\n3. Normal\n4. Escasa\n5. Muy escasa\n");
+    densidad = pedirOpcion(1, 5);
+
+    printf("\n" SEPARADOR "\n");
     printf(COLOR_MAGENTA "=========================================================\n");
     printf("   E L   C A L A B O Z O   (apoyo mutuo)\n");
     printf("=========================================================\n" COLOR_RESET);
-
-    printf("Cuantos lugares tendra el mundo?\n1. 100\n2. 150\n3. 200\n");
-    cantidad = 50 + 50 * pedirOpcion(1, 3);
-    printf("Que tan densos son los portales?\n1. Muy densa\n2. Densa\n3. Normal\n4. Escasa\n5. Muy escasa\n");
-    densidad = pedirOpcion(1, 5);
 
     mundo = crearGrafo(cantidad);
     if (mundo == NULL || !cargarNombres(mundo, "datos/lugares")) {

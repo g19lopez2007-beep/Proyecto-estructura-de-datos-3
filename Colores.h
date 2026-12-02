@@ -9,5 +9,6 @@
 #define COLOR_AMARILLO  "\x1b[33m"
 #define COLOR_CYAN      "\x1b[36m"
 #define COLOR_MAGENTA   "\x1b[35m"
+#define SEPARADOR COLOR_CYAN "-----------------------------------------------------------" COLOR_RESET
 
 #endif
