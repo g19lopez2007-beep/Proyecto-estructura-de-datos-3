@@ -247,6 +247,26 @@ void aplicarDesgaste(struct Banda *banda, int peso, struct Profesion profesiones
     }
 }
 
+void recuperarBanda(struct Banda *banda, struct Profesion profesiones[], int fisica, int mental) {
+    struct Persona *persona = banda->miembros;
+    int maxFisica;
+    int maxMental;
+
+    while (persona != NULL) {
+        maxFisica = profesiones[persona->profesion].saludFisica;
+        maxMental = profesiones[persona->profesion].saludMental;
+        persona->saludFisica = persona->saludFisica + fisica;
+        persona->saludMental = persona->saludMental + mental;
+        if (persona->saludFisica > maxFisica) {
+            persona->saludFisica = maxFisica;
+        }
+        if (persona->saludMental > maxMental) {
+            persona->saludMental = maxMental;
+        }
+        persona = persona->siguiente;
+    }
+}
+
 void mostrarBanda(struct Banda *banda, struct Profesion profesiones[]) {
     struct Persona *persona = banda->miembros;
     struct Tarea *tarea;

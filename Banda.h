@@ -99,6 +99,13 @@ Salidas: ninguna (modifica la banda)
 void aplicarDesgaste(struct Banda *banda, int peso, struct Profesion profesiones[]);
 
 /*
+Funcionamiento: recupera salud de todos los miembros, sin pasar del maximo de su profesion.
+Entradas: banda, profesiones, fisica y mental (puntos que se recuperan de cada una)
+Salidas: ninguna (modifica la banda)
+*/
+void recuperarBanda(struct Banda *banda, struct Profesion profesiones[], int fisica, int mental);
+
+/*
 Funcionamiento: muestra cada miembro con su profesion, su salud y sus tareas.
 Entradas: banda, profesiones
 Salidas: ninguna (imprime en pantalla)

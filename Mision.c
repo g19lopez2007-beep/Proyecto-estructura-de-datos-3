@@ -5,26 +5,6 @@
 #include "Dijkstra.h"
 #include "Colores.h"
 
-static void curarBanda(struct Banda *banda, struct Profesion profesiones[]) {
-    struct Persona *persona = banda->miembros;
-    int maxFisica;
-    int maxMental;
-
-    while (persona != NULL) {
-        maxFisica = profesiones[persona->profesion].saludFisica;
-        maxMental = profesiones[persona->profesion].saludMental;
-        persona->saludFisica = persona->saludFisica + CURACION_MISION;
-        persona->saludMental = persona->saludMental + CURACION_MISION;
-        if (persona->saludFisica > maxFisica) {
-            persona->saludFisica = maxFisica;
-        }
-        if (persona->saludMental > maxMental) {
-            persona->saludMental = maxMental;
-        }
-        persona = persona->siguiente;
-    }
-}
-
 int crearMision(struct Mision *mision, struct Grafo *g, struct Banda *banda) {
     int distancia[MAX_LUGARES];
     int anterior[MAX_LUGARES];
@@ -90,7 +70,7 @@ int cumplirMision(struct Mision *mision, struct Banda *banda, struct Lugar lugar
     printf(COLOR_VERDE "%s hace: %s\n" COLOR_RESET, persona->nombre, mision->tarea);
     aplicarDesgaste(banda, mision->costo, profesiones);
     mejorarBienestar(&lugares[mision->lugar], mision->efecto * 2);
-    curarBanda(banda, profesiones);
+    recuperarBanda(banda, profesiones, CURACION_MISION, CURACION_MISION);
     mision->activa = 0;
     printf(COLOR_VERDE "Mision cumplida! El lugar mejora y la banda se recupera.\n" COLOR_RESET);
 
