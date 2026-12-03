@@ -3,13 +3,20 @@
 #include "Juego.h"
 #include "Dijkstra.h"
 #include "Colores.h"
+#include "Guardado.h"
 
 int pedirOpcion(int minimo, int maximo) {
     int opcion;
+    int resultado;
 
     while (1) {
         printf("> ");
-        if (scanf("%d", &opcion) != 1) {
+        resultado = scanf("%d", &opcion);
+        if (resultado == EOF) {
+            printf("\nFin de la entrada, se cierra el juego\n");
+            exit(0);
+        }
+        if (resultado != 1) {
             while (getchar() != '\n') {
             }
         } else if (opcion >= minimo && opcion <= maximo) {
@@ -163,7 +170,7 @@ void jugar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct 
     int cantidad;
     int opcion = 0;
 
-    while (opcion != 6 && banda->cantidad > 0) {
+    while (opcion != 7 && banda->cantidad > 0) {
         if (!mision->activa) {
             crearMision(mision, g, banda);
         }
@@ -173,8 +180,8 @@ void jugar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct 
         printf("\n" SEPARADOR "\n");
         mostrarLugar(&lugares[banda->lugarActual], g->nombres[banda->lugarActual]);
         mostrarMision(mision, g, profesiones);
-        printf("1. Ver lugares cercanos\n2. Viajar\n3. Hacer una tarea\n4. Cumplir la mision\n5. Ver la banda\n6. Salir\n");
-        opcion = pedirOpcion(1, 6);
+        printf("1. Ver lugares cercanos\n2. Viajar\n3. Hacer una tarea\n4. Cumplir la mision\n5. Ver la banda\n6. Guardar partida\n7. Salir\n");
+        opcion = pedirOpcion(1, 7);
 
         if (opcion == 1) {
             mostrarCercanos(g, lugares, mision, cercanos, cantidad, distancia);
@@ -187,6 +194,12 @@ void jugar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct 
             cumplirMision(mision, banda, lugares, profesiones);
         } else if (opcion == 5) {
             mostrarBanda(banda, profesiones);
+        } else if (opcion == 6) {
+            if (guardarPartida(ARCHIVO_PARTIDA, g, lugares, banda, mision)) {
+                printf(COLOR_VERDE "Partida guardada en %s\n" COLOR_RESET, ARCHIVO_PARTIDA);
+            } else {
+                printf(COLOR_ROJO "No se pudo guardar la partida\n" COLOR_RESET);
+            }
         }
     }
 

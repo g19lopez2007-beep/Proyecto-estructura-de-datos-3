@@ -1,8 +1,3 @@
-# Makefile del proyecto El Calabozo.
-# make       -> compila el juego (ejecutable: prog)
-# make run   -> compila y ejecuta
-# make clean -> borra el ejecutable y los .o generados
-
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99
 
@@ -21,6 +16,6 @@ run: prog
 	./prog
 
 clean:
-	rm -f prog *.o
+	rm -f prog *.o *.sav
 
 .PHONY: all run clean

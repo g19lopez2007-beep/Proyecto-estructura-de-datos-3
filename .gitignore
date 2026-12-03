@@ -2,5 +2,5 @@
 prog
 *.o
 
-# Partidas guardadas (se agrega el nombre real cuando hagamos el guardado)
+# Partidas guardadas
 *.sav
