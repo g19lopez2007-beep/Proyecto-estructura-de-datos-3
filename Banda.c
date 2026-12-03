@@ -356,7 +356,7 @@ void mostrarBanda(struct Banda *banda, struct Profesion profesiones[]) {
     struct Tarea *tarea;
     int numero = 1;
 
-    printf(COLOR_CYAN "Banda (%d personas)\n" COLOR_RESET, banda->cantidad);
+    printf(SEPARADOR "\n" COLOR_CYAN "Banda (%d personas)\n" COLOR_RESET, banda->cantidad);
     while (persona != NULL) {
         printf("%d. %s, %s | Mental %d/%d | Fisica %d/%d\n", numero, persona->nombre, profesiones[persona->profesion].nombre,
                persona->saludMental, profesiones[persona->profesion].saludMental,
@@ -364,7 +364,7 @@ void mostrarBanda(struct Banda *banda, struct Profesion profesiones[]) {
         tarea = persona->tareas;
         while (tarea != NULL) {
             if (tarea->tipo == 'P') {
-                printf("     - %s (problema: bienestar +%d, esfuerzo %d)\n", tarea->nombre, tarea->efecto, tarea->costo);
+                printf("     - %s (ayuda al lugar: bienestar +%d, cuesta %d de salud)\n", tarea->nombre, tarea->efecto, tarea->costo);
             } else if (tarea->tipo == 'F') {
                 printf("     - %s (recupera %d de salud fisica)\n", tarea->nombre, tarea->efecto);
             } else {
