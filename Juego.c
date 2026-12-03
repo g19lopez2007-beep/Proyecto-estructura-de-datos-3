@@ -151,9 +151,9 @@ static void hacerTarea(struct Lugar *lugar, struct Banda *banda, struct Profesio
 
     printf(COLOR_VERDE "%s hace: %s\n" COLOR_RESET, persona->nombre, tarea->nombre);
     if (tarea->tipo == 'F') {
-        recuperarBanda(banda, profesiones, tarea->efecto, 0);
+        recuperarBanda(banda, tarea->efecto, 0);
     } else if (tarea->tipo == 'M') {
-        recuperarBanda(banda, profesiones, 0, tarea->efecto);
+        recuperarBanda(banda, 0, tarea->efecto);
     } else {
         efecto = tarea->efecto;
         aplicarDesgaste(banda, tarea->costo, profesiones);
@@ -163,16 +163,19 @@ static void hacerTarea(struct Lugar *lugar, struct Banda *banda, struct Profesio
     }
 }
 
-void jugar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct Profesion profesiones[], struct Mision *mision) {
+void jugar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct Profesion profesiones[], struct Mision *mision, struct Especial *especial) {
     int distancia[MAX_LUGARES];
     int anterior[MAX_LUGARES];
     int cercanos[LUGARES_VISIBLES];
     int cantidad;
     int opcion = 0;
 
-    while (opcion != 7 && banda->cantidad > 0) {
+    while (opcion != 8 && banda->cantidad > 0) {
         if (!mision->activa) {
             crearMision(mision, g, banda);
+        }
+        if (!especial->activa) {
+            crearEspecial(especial, g, lugares, banda);
         }
         dijkstra(g, banda->lugarActual, distancia, anterior);
         cantidad = lugaresCercanos(g, distancia, banda->lugarActual, cercanos, LUGARES_VISIBLES);
@@ -180,8 +183,8 @@ void jugar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct 
         printf("\n" SEPARADOR "\n");
         mostrarLugar(&lugares[banda->lugarActual], g->nombres[banda->lugarActual]);
         mostrarMision(mision, g, profesiones);
-        printf("1. Ver lugares cercanos\n2. Viajar\n3. Hacer una tarea\n4. Cumplir la mision\n5. Ver la banda\n6. Guardar partida\n7. Salir\n");
-        opcion = pedirOpcion(1, 7);
+        printf("1. Ver lugares cercanos\n2. Viajar\n3. Hacer una tarea\n4. Cumplir la mision\n5. Misiones especiales\n6. Ver la banda\n7. Guardar partida\n8. Salir\n");
+        opcion = pedirOpcion(1, 8);
 
         if (opcion == 1) {
             mostrarCercanos(g, lugares, mision, cercanos, cantidad, distancia);
@@ -193,14 +196,17 @@ void jugar(struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct 
         } else if (opcion == 4) {
             cumplirMision(mision, banda, lugares, profesiones);
         } else if (opcion == 5) {
-            mostrarBanda(banda, profesiones);
+            mostrarEspecial(especial, g, lugares, banda);
         } else if (opcion == 6) {
-            if (guardarPartida(ARCHIVO_PARTIDA, g, lugares, banda, mision)) {
-                printf(COLOR_VERDE "Partida guardada en %s\n" COLOR_RESET, ARCHIVO_PARTIDA);
+            mostrarBanda(banda, profesiones);
+        } else if (opcion == 7) {
+            if (guardarPartida(ARCHIVO_PARTIDA, g, lugares, banda, mision, especial)) {
+                printf(COLOR_VERDE "Partida guardada\n" COLOR_RESET);
             } else {
                 printf(COLOR_ROJO "No se pudo guardar la partida\n" COLOR_RESET);
             }
         }
+        revisarEspecial(especial, lugares, g, banda);
     }
 
     if (banda->cantidad == 0) {

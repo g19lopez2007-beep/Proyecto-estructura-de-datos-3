@@ -70,7 +70,7 @@ int cumplirMision(struct Mision *mision, struct Banda *banda, struct Lugar lugar
     printf(COLOR_VERDE "%s hace: %s\n" COLOR_RESET, persona->nombre, mision->tarea);
     aplicarDesgaste(banda, mision->costo, profesiones);
     mejorarBienestar(&lugares[mision->lugar], mision->efecto * 2);
-    recuperarBanda(banda, profesiones, CURACION_MISION, CURACION_MISION);
+    recuperarBanda(banda, CURACION_MISION, CURACION_MISION);
     mision->activa = 0;
     printf(COLOR_VERDE "Mision cumplida! El lugar mejora y la banda se recupera.\n" COLOR_RESET);
 

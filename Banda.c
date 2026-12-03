@@ -197,6 +197,8 @@ struct Banda *crearBanda(struct Profesion profesiones[], char archivoNombres[]) 
         persona->profesion = profesion;
         persona->saludMental = profesiones[profesion].saludMental;
         persona->saludFisica = profesiones[profesion].saludFisica;
+        persona->maxMental = persona->saludMental;
+        persona->maxFisica = persona->saludFisica;
         persona->tareas = copiarTareas(profesiones[profesion].tareas);
 
         if (ultima == NULL) {
@@ -274,6 +276,8 @@ struct Persona *crearTemporal(struct Banda *banda, struct Profesion profesiones[
     persona->profesion = profesion;
     persona->saludMental = profesiones[profesion].saludMental;
     persona->saludFisica = profesiones[profesion].saludFisica;
+    persona->maxMental = persona->saludMental;
+    persona->maxFisica = persona->saludFisica;
     persona->turnosRestantes = TURNOS_TEMPORAL;
     persona->tareas = copiarTareas(profesiones[profesion].tareas);
 
@@ -331,21 +335,17 @@ void pasarTurno(struct Banda *banda, struct Profesion profesiones[]) {
     }
 }
 
-void recuperarBanda(struct Banda *banda, struct Profesion profesiones[], int fisica, int mental) {
+void recuperarBanda(struct Banda *banda, int fisica, int mental) {
     struct Persona *persona = banda->miembros;
-    int maxFisica;
-    int maxMental;
 
     while (persona != NULL) {
-        maxFisica = profesiones[persona->profesion].saludFisica;
-        maxMental = profesiones[persona->profesion].saludMental;
         persona->saludFisica = persona->saludFisica + fisica;
         persona->saludMental = persona->saludMental + mental;
-        if (persona->saludFisica > maxFisica) {
-            persona->saludFisica = maxFisica;
+        if (persona->saludFisica > persona->maxFisica) {
+            persona->saludFisica = persona->maxFisica;
         }
-        if (persona->saludMental > maxMental) {
-            persona->saludMental = maxMental;
+        if (persona->saludMental > persona->maxMental) {
+            persona->saludMental = persona->maxMental;
         }
         persona = persona->siguiente;
     }
@@ -359,8 +359,8 @@ void mostrarBanda(struct Banda *banda, struct Profesion profesiones[]) {
     printf(SEPARADOR "\n" COLOR_CYAN "Banda (%d personas)\n" COLOR_RESET, banda->cantidad);
     while (persona != NULL) {
         printf("%d. %s, %s | Mental %d/%d | Fisica %d/%d\n", numero, persona->nombre, profesiones[persona->profesion].nombre,
-               persona->saludMental, profesiones[persona->profesion].saludMental,
-               persona->saludFisica, profesiones[persona->profesion].saludFisica);
+               persona->saludMental, persona->maxMental,
+               persona->saludFisica, persona->maxFisica);
         tarea = persona->tareas;
         while (tarea != NULL) {
             if (tarea->tipo == 'P') {

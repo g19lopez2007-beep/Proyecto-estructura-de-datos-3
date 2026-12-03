@@ -9,6 +9,8 @@
 #include "Juego.h"
 #include "Guardado.h"
 #include "Colores.h"
+#include "Especial.h"
+#include "Mision.h"
 
 int main(void) {
     struct Grafo *mundo = NULL;
@@ -16,6 +18,7 @@ int main(void) {
     struct Profesion profesiones[CANTIDAD_PROFESIONES] = {0};
     struct Banda *banda = NULL;
     struct Mision mision = {0};
+    struct Especial especial = {0};
     int nueva;
     int cantidad = 0;
     int densidad = 0;
@@ -52,12 +55,12 @@ int main(void) {
             banda->lugarActual = rand() % cantidad;
         }
     } else if (bien) {
-        mundo = cargarPartida(ARCHIVO_PARTIDA, lugares, &banda, &mision);
+        mundo = cargarPartida(ARCHIVO_PARTIDA, lugares, &banda, &mision, &especial);
         bien = mundo != NULL;
     }
 
     if (bien) {
-        jugar(mundo, lugares, banda, profesiones, &mision);
+        jugar(mundo, lugares, banda, profesiones, &mision, &especial);
     } else {
         printf("No se pudo iniciar el juego\n");
     }

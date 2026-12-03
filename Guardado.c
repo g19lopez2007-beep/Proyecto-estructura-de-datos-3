@@ -18,7 +18,7 @@ static int contarTareas(struct Tarea *tarea) {
     return total;
 }
 
-int guardarPartida(char archivo[], struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct Mision *mision) {
+int guardarPartida(char archivo[], struct Grafo *g, struct Lugar lugares[], struct Banda *banda, struct Mision *mision, struct Especial *especial) {
     FILE *salida;
     struct Persona *persona;
     struct Tarea *tarea;
@@ -33,6 +33,7 @@ int guardarPartida(char archivo[], struct Grafo *g, struct Lugar lugares[], stru
     fwrite(g, sizeof(struct Grafo), 1, salida);
     fwrite(lugares, sizeof(struct Lugar), g->cantidad, salida);
     fwrite(mision, sizeof(struct Mision), 1, salida);
+    fwrite(especial, sizeof(struct Especial), 1, salida);
     fwrite(&banda->cantidad, sizeof(int), 1, salida);
     fwrite(&banda->lugarActual, sizeof(int), 1, salida);
     fwrite(&banda->turno, sizeof(int), 1, salida);
@@ -56,7 +57,7 @@ int guardarPartida(char archivo[], struct Grafo *g, struct Lugar lugares[], stru
     return bien;
 }
 
-struct Grafo *cargarPartida(char archivo[], struct Lugar lugares[], struct Banda **banda, struct Mision *mision) {
+struct Grafo *cargarPartida(char archivo[], struct Lugar lugares[], struct Banda **banda, struct Mision *mision, struct Especial *especial) {
     FILE *entrada;
     struct Grafo *g;
     struct Banda *b;
@@ -85,6 +86,7 @@ struct Grafo *cargarPartida(char archivo[], struct Lugar lugares[], struct Banda
     bien = leer(g, sizeof(struct Grafo), 1, entrada) && g->cantidad >= 1 && g->cantidad <= MAX_LUGARES;
     bien = bien && leer(lugares, sizeof(struct Lugar), g->cantidad, entrada);
     bien = bien && leer(mision, sizeof(struct Mision), 1, entrada);
+    bien = bien && leer(especial, sizeof(struct Especial), 1, entrada);
     bien = bien && leer(&total, sizeof(int), 1, entrada) && total >= 1 && total <= TAMANO_BANDA + 1;
     bien = bien && leer(&b->lugarActual, sizeof(int), 1, entrada) && b->lugarActual >= 0 && b->lugarActual < g->cantidad;
     bien = bien && leer(&b->turno, sizeof(int), 1, entrada);
